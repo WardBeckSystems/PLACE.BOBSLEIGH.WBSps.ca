@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "bobsleigh", "minModules": 3, "models": ["M456", "M456B", "M477"]}
+  ],
+  "api": [
+    {"path": "/api/bobsleigh", "keys": ["venue", "pick", "positions", "master"]}
+  ]
+}
