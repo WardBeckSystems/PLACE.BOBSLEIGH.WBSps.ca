@@ -12,6 +12,15 @@ The rack is ten modules: the BOBSLEIGH eight wide (M456), the POSITION picked (M
 common part `sport.ts`). The Audio Tap mixes ([PLACE.STAGE.WBSps.ca](https://github.com/WardBeckSystems/PLACE.STAGE.WBSps.ca)
 `rust/venues`, `/api/bobsleigh`) to `wbs-bobsleigh-mix`, with its own AES67 transmitter.
 
+## Files
+
+| File | Job |
+|---|---|
+| `web/index.ts` | The place (`BOBSLEIGH`: its shape, home positions, speakers and floor) and its view (`BobsleighView`) |
+| `test/module-test.json` | The view, the models and the API keys that `tools/module-test.mjs` of the XTM checks |
+
 Test procedure and link check: [TEST.md](TEST.md).
+
+## Licence
 
 Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
