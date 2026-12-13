@@ -19,6 +19,7 @@
 
 import { PlaceView } from '../../src/modules/venue/view';
 import type { V3, Draw } from '../../src/modules/venue/set';
+import { textPic } from '../../src/modules/venue/glow-pics';
 import { sport, smooth, line, listener, AZ, type Size } from '../../src/modules/venue/sport';
 
 /** The size of the place: drawing half sizes, centre, real metres, and the near distance. */
@@ -81,9 +82,9 @@ export const BOBSLEIGH = sport(S, {
     }
     poly([[fin[0] - 1.4, fin[1] + 1.6, fin[2]], [fin[0] + 1.4, fin[1] + 1.6, fin[2]], [fin[0] + 1.4, fin[1] + 2.1, fin[2]], [fin[0] - 1.4, fin[1] + 2.1, fin[2]]], c.board, c.edge);
     const [tx, ty] = P([st[0], st[1] + 1.7, st[2]]), [fx, fy] = P([fin[0], fin[1] + 1.85, fin[2]]);
-    g.fillStyle = c.ink; g.textAlign = 'center';
-    g.font = font(0.5 * ppm(st[2])); g.textBaseline = 'bottom'; g.fillText('START', tx, ty);
-    g.font = font(0.4 * ppm(fin[2])); g.textBaseline = 'middle'; g.fillText('FINISH', fx, fy);
+    // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
+    textPic(g, 'START', tx, ty, font(0.5 * ppm(st[2])), c.ink, 'bottom');
+    textPic(g, 'FINISH', fx, fy, font(0.4 * ppm(fin[2])), c.ink, 'middle');
     // The listener at the big curve, facing FRONT (up the hill).
     listener(d, 0, S.ZC, S.ZC + S.B * 1.08, hill(S.ZC));
   },
