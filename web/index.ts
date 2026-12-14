@@ -17,10 +17,10 @@
  * Why a separate file: each place is its own module repo. Used by: src/app.ts (BobsleighView).
  */
 
-import { PlaceView } from '../../src/modules/venue/view';
-import type { V3, Draw } from '../../src/modules/venue/set';
-import { textPic } from '../../src/modules/venue/glow-pics';
-import { sport, smooth, line, listener, AZ, type Size } from '../../src/modules/venue/sport';
+import { PlaceView } from '../../../../src/modules/venue/view';
+import type { V3, Draw } from '../../../../src/modules/venue/set';
+import { textPic } from '../../../../src/modules/venue/glow-pics';
+import { sport, smooth, line, listener, AZ, type Size } from '../../../../src/modules/venue/sport';
 
 /** The size of the place: drawing half sizes, centre, real metres, and the near distance. */
 const S: Size = { A: 12, B: 12, ZC: 13, real: [80, 80], near: 8 };
