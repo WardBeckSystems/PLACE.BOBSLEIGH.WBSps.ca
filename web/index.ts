@@ -38,7 +38,7 @@ const TRACK = smooth([worldPoint(-0.75, 0.86), ...RUN.slice(0, 14).map(([panAcro
 
 /** The BOBSLEIGH place. Why: the venue kit draws and pans from it. */
 export const BOBSLEIGH = sport(SIZE, {
-  key: 'bobsleigh', name: 'BOBSLEIGH', camY: 15, z0: 16, hmax: 3.2, r: 0.45,
+  key: 'bobsleigh', name: 'BOBSLEIGH', cameraHeight: 15, cameraDepth: 16, hmax: 3.2, radius: 0.45,
   fit: [[-SIZE.A * 1.2, 0, SIZE.ZC], [SIZE.A * 1.2, 0, SIZE.ZC], [0, hill(SIZE.ZC + SIZE.B * 1.2) + 6, SIZE.ZC + SIZE.B * 1.25], [0, 0, SIZE.ZC - SIZE.B * 1.1]],
   home: (positionIndex) => RUN[positionIndex % 16],
   ground: (_worldAcross, worldDepth) => hill(worldDepth),
@@ -48,7 +48,7 @@ export const BOBSLEIGH = sport(SIZE, {
     return [speakerName, Math.sin(angle) * SIZE.A * 1.12, hill(worldDepth) + 2.4, worldDepth, channel];
   }),
   drawFloor: (draw: Draw) => {
-    const { poly: polygon, c: colours, P: project, g: context, ppm: pixelsPerMetre, font } = draw;
+    const { polygon: polygon, colours: colours, project: project, context: context, ppm: pixelsPerMetre, font } = draw;
     // The snow up the hill.
     const nearDepth = SIZE.ZC - SIZE.B * 1.5, farDepth = SIZE.ZC + SIZE.B * 1.5, halfWidth = SIZE.A * 1.6;
     polygon([[-halfWidth, hill(nearDepth), nearDepth], [halfWidth, hill(nearDepth), nearDepth], [halfWidth, hill(farDepth), farDepth], [-halfWidth, hill(farDepth), farDepth]], '#eef2f6', '#d5dde5');
