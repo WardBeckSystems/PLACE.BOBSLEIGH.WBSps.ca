@@ -19,44 +19,44 @@
 
 import { PlaceView } from '../../../../src/modules/venue/view';
 import type { V3, Draw } from '../../../../src/modules/venue/set';
-import { textPic } from '../../../../src/modules/venue/glow-pics';
+import { textPicture } from '../../../../src/modules/venue/glow-pics';
 import { sport, smooth, line, listener, AZ, type Size } from '../../../../src/modules/venue/sport';
 
 /** The size of the place: drawing half sizes, centre, real metres, and the near distance. */
-const SIZE: Size = { A: 12, B: 12, ZC: 13, real: [80, 80], near: 8 };
+const SIZE: Size = { halfAcross: 12, halfAhead: 12, centreAhead: 13, real: [80, 80], near: 8 };
 /** Gives the height of the hill at depth `depth`: the near edge is at the foot, and it rises into the screen. */
-const hill = (depth: number) => Math.max(0, (depth - (SIZE.ZC - SIZE.B * 1.2)) * 0.16);
+const hill = (depth: number) => Math.max(0, (depth - (SIZE.centreAhead - SIZE.halfAhead * 1.2)) * 0.16);
 /** The marks of the run, top to bottom (the home positions of the TAP: 1-14 on the run, 15-16 watching). */
 const RUN: [number, number][] = [
   [-0.5, 0.82], [-0.25, 0.8], [0.1, 0.72], [0.4, 0.58], [0.45, 0.38], [0.2, 0.25], [-0.05, 0.14], [-0.2, 0],
   [-0.15, -0.14], [0.05, -0.25], [0.3, -0.38], [0.5, -0.55], [0.45, -0.72], [0.2, -0.84], [0.75, 0.2], [-0.7, -0.3],
 ];
 /** Gives the world point of pan position (across, depth), on the hill. */
-const worldPoint = (panAcross: number, panDepth: number): V3 => { const worldAcross = panAcross * SIZE.A, worldDepth = SIZE.ZC + panDepth * SIZE.B; return [worldAcross, hill(worldDepth), worldDepth]; };
+const worldPoint = (panAcross: number, panDepth: number): V3 => { const worldAcross = panAcross * SIZE.halfAcross, worldDepth = SIZE.centreAhead + panDepth * SIZE.halfAhead; return [worldAcross, hill(worldDepth), worldDepth]; };
 /** The run as a smooth line, from above the start house to after the finish. */
 const TRACK = smooth([worldPoint(-0.75, 0.86), ...RUN.slice(0, 14).map(([panAcross, panDepth]) => worldPoint(panAcross, panDepth)), worldPoint(0.0, -0.95)], 8);
 
 /** The BOBSLEIGH place. Why: the venue kit draws and pans from it. */
 export const BOBSLEIGH = sport(SIZE, {
   key: 'bobsleigh', name: 'BOBSLEIGH', cameraHeight: 15, cameraDepth: 16, hmax: 3.2, radius: 0.45,
-  fit: [[-SIZE.A * 1.2, 0, SIZE.ZC], [SIZE.A * 1.2, 0, SIZE.ZC], [0, hill(SIZE.ZC + SIZE.B * 1.2) + 6, SIZE.ZC + SIZE.B * 1.25], [0, 0, SIZE.ZC - SIZE.B * 1.1]],
+  fit: [[-SIZE.halfAcross * 1.2, 0, SIZE.centreAhead], [SIZE.halfAcross * 1.2, 0, SIZE.centreAhead], [0, hill(SIZE.centreAhead + SIZE.halfAhead * 1.2) + 6, SIZE.centreAhead + SIZE.halfAhead * 1.25], [0, 0, SIZE.centreAhead - SIZE.halfAhead * 1.1]],
   home: (positionIndex) => RUN[positionIndex % 16],
   ground: (_worldAcross, worldDepth) => hill(worldDepth),
   // The speakers around the edge, on the snow where they stand.
   speakers: (format) => AZ[format].map(([speakerName, azimuth, channel]) => {
-    const angle = (azimuth * Math.PI) / 180, worldDepth = SIZE.ZC + Math.cos(angle) * SIZE.B * 1.12;
-    return [speakerName, Math.sin(angle) * SIZE.A * 1.12, hill(worldDepth) + 2.4, worldDepth, channel];
+    const angle = (azimuth * Math.PI) / 180, worldDepth = SIZE.centreAhead + Math.cos(angle) * SIZE.halfAhead * 1.12;
+    return [speakerName, Math.sin(angle) * SIZE.halfAcross * 1.12, hill(worldDepth) + 2.4, worldDepth, channel];
   }),
   drawFloor: (draw: Draw) => {
     const { polygon: polygon, colours: colours, project: project, context: context, ppm: pixelsPerMetre, font } = draw;
     // The snow up the hill.
-    const nearDepth = SIZE.ZC - SIZE.B * 1.5, farDepth = SIZE.ZC + SIZE.B * 1.5, halfWidth = SIZE.A * 1.6;
+    const nearDepth = SIZE.centreAhead - SIZE.halfAhead * 1.5, farDepth = SIZE.centreAhead + SIZE.halfAhead * 1.5, halfWidth = SIZE.halfAcross * 1.6;
     polygon([[-halfWidth, hill(nearDepth), nearDepth], [halfWidth, hill(nearDepth), nearDepth], [halfWidth, hill(farDepth), farDepth], [-halfWidth, hill(farDepth), farDepth]], '#eef2f6', '#d5dde5');
     // The pines, the far ones first, clear of the run.
     const pines: V3[] = [];
     for (let pineIndex = 0; pineIndex < 46; pineIndex++) {
       const worldAcross = (((pineIndex * 37) % 46) / 46 - 0.5) * halfWidth * 2, worldDepth = nearDepth + ((pineIndex * 29) % 46) / 46 * (farDepth - nearDepth);
-      if (TRACK.some((point) => Math.hypot(point[0] - worldAcross, point[2] - worldDepth) < 2.2) || Math.hypot(worldAcross, worldDepth - SIZE.ZC) < 2.5) continue;
+      if (TRACK.some((point) => Math.hypot(point[0] - worldAcross, point[2] - worldDepth) < 2.2) || Math.hypot(worldAcross, worldDepth - SIZE.centreAhead) < 2.5) continue;
       pines.push([worldAcross, hill(worldDepth), worldDepth]);
     }
     pines.sort((first, second) => second[2] - first[2]);
@@ -83,10 +83,10 @@ export const BOBSLEIGH = sport(SIZE, {
     polygon([[finish[0] - 1.4, finish[1] + 1.6, finish[2]], [finish[0] + 1.4, finish[1] + 1.6, finish[2]], [finish[0] + 1.4, finish[1] + 2.1, finish[2]], [finish[0] - 1.4, finish[1] + 2.1, finish[2]]], colours.board, colours.edge);
     const [startAcross, startDown] = project([start[0], start[1] + 1.7, start[2]]), [finishAcross, finishDown] = project([finish[0], finish[1] + 1.85, finish[2]]);
     // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
-    textPic(context, 'START', startAcross, startDown, font(0.5 * pixelsPerMetre(start[2])), colours.ink, 'bottom');
-    textPic(context, 'FINISH', finishAcross, finishDown, font(0.4 * pixelsPerMetre(finish[2])), colours.ink, 'middle');
+    textPicture(context, 'START', startAcross, startDown, font(0.5 * pixelsPerMetre(start[2])), colours.ink, 'bottom');
+    textPicture(context, 'FINISH', finishAcross, finishDown, font(0.4 * pixelsPerMetre(finish[2])), colours.ink, 'middle');
     // The listener at the big curve, facing FRONT (up the hill).
-    listener(draw, 0, SIZE.ZC, SIZE.ZC + SIZE.B * 1.08, hill(SIZE.ZC));
+    listener(draw, 0, SIZE.centreAhead, SIZE.centreAhead + SIZE.halfAhead * 1.08, hill(SIZE.centreAhead));
   },
 });
 
